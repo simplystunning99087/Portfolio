@@ -1,112 +1,88 @@
-'use client';
+import { FileText, Github, Linkedin, Mail, Phone } from "lucide-react";
+import Reveal from "@/components/Reveal";
+import SectionHeading from "@/components/SectionHeading";
+import ContactForm from "@/components/ContactForm";
 
-import { Github, Linkedin, Mail, FileText, ArrowRight, Phone } from "lucide-react";
-import { motion } from "framer-motion";
-import ContactForm from "./ContactForm";
+const contacts = [
+  {
+    label: "Email",
+    value: "manimeets09@gmail.com",
+    href: "mailto:manimeets09@gmail.com",
+    icon: Mail,
+  },
+  {
+    label: "Phone",
+    value: "+91 90257 80639",
+    href: "tel:+919025780639",
+    icon: Phone,
+  },
+  {
+    label: "GitHub",
+    value: "github.com/simplystunning99087",
+    href: "https://github.com/simplystunning99087",
+    icon: Github,
+  },
+  {
+    label: "LinkedIn",
+    value: "manivel-mughilan-6bb65036a",
+    href: "https://linkedin.com/in/manivel-mughilan-6bb65036a",
+    icon: Linkedin,
+  },
+  {
+    label: "LeetCode",
+    value: "ManCreateCodeDevelop",
+    href: "https://leetcode.com/u/ManCreateCodeDevelop/",
+    icon: FileText,
+  },
+];
 
 export default function Contact() {
-  const contacts = [
-    {
-      label: "Email",
-      value: "manimeets09@gmail.com",
-      href: "mailto:manimeets09@gmail.com",
-      icon: Mail,
-    },
-    {
-      label: "Phone",
-      value: "+91 90257 80639",
-      href: "tel:+919025780639",
-      icon: Phone,
-    },
-    {
-      label: "GitHub",
-      value: "github.com/simplystunning99087",
-      href: "https://github.com/simplystunning99087",
-      icon: Github,
-    },
-    {
-      label: "LinkedIn",
-      value: "manivel-mughilan-6bb65036a",
-      href: "https://linkedin.com/in/manivel-mughilan-6bb65036a",
-      icon: Linkedin,
-    },
-    {
-      label: "LeetCode",
-      value: "ManCreateCodeDevelop",
-      href: "https://leetcode.com/u/ManCreateCodeDevelop/",
-      icon: FileText,
-    },
-  ];
-
   return (
-    <section id="contact" className="py-20 px-4 md:px-8 bg-background relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/10 via-purple-500/5 to-cyan-500/10 pointer-events-none" />
-      
-      <div className="relative max-w-5xl mx-auto">
-        <div className="text-center mb-16 space-y-4">
-          <div className="flex justify-center mb-6">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-400/20 border border-cyan-400/50 backdrop-blur-sm hover:bg-cyan-400/30 transition-all">
-              <span className="text-xs font-medium text-cyan-300">GET IN TOUCH</span>
-            </div>
-          </div>
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground">
-            Let&apos;s Connect
-          </h2>
-          <p className="text-secondary text-lg max-w-2xl mx-auto">
-            I&apos;m always open to discussing new projects, internship opportunities, or having a chat about AI, engineering, and technology.
-          </p>
-        </div>
+    <section id="contact" aria-labelledby="contact-heading" className="px-4 py-20 md:px-8 md:py-28">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeading
+          id="contact-heading"
+          eyebrow="Get in Touch"
+          title="Let's Connect"
+          description="I'm always open to discussing new projects, internship opportunities, or having a chat about AI, engineering, and technology."
+          centered
+        />
 
-        <div className="grid lg:grid-cols-2 gap-12 items-start">
-          {/* Contact Info */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-          >
-            <div className="grid sm:grid-cols-2 gap-4">
-              {contacts.map((contact, idx) => {
-                const Icon = contact.icon;
+        <div className="mt-14 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12">
+          <Reveal>
+            <ul className="space-y-3">
+              {contacts.map(({ label, value, href, icon: Icon }) => {
+                const isExternal = href.startsWith("http");
                 return (
-                  <motion.a
-                    key={idx}
-                    href={contact.href}
-                    target={contact.href.startsWith("http") ? "_blank" : undefined}
-                    rel={contact.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: idx * 0.1 }}
-                    viewport={{ once: true }}
-                    className="group relative bg-gradient-to-br from-cyan-400/10 to-purple-500/10 border border-cyan-400/30 rounded-lg p-6 hover:border-cyan-300/70 transition-all duration-300 overflow-hidden hover:shadow-lg hover:shadow-cyan-400/30 backdrop-blur-xl"
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/10 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity" />
-                    <div className="relative space-y-3">
-                      <div className="w-12 h-12 rounded-lg bg-cyan-400/20 border border-cyan-400/50 flex items-center justify-center group-hover:bg-cyan-400/30 group-hover:drop-shadow-[0_0_8px_rgba(0,242,254,0.6)] transition-all">
-                        {Icon && <Icon size={24} className="text-cyan-300" />}
-                      </div>
-                      <div>
-                        <p className="text-secondary text-sm">{contact.label}</p>
-                        <p className="text-foreground font-semibold break-all group-hover:text-cyan-300 transition-colors text-sm">{contact.value}</p>
-                      </div>
-                    </div>
-                  </motion.a>
+                  <li key={label}>
+                    <a
+                      href={href}
+                      target={isExternal ? "_blank" : undefined}
+                      rel={isExternal ? "noopener noreferrer" : undefined}
+                      className="group flex items-center gap-4 rounded-xl border border-border bg-surface p-4 transition-colors hover:border-primary"
+                    >
+                      <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
+                        <Icon size={20} aria-hidden="true" />
+                      </span>
+                      <span className="min-w-0 space-y-0.5">
+                        <span className="block text-sm text-muted-foreground">{label}</span>
+                        <span className="block break-all font-medium text-foreground transition-colors group-hover:text-primary">
+                          {value}
+                        </span>
+                      </span>
+                    </a>
+                  </li>
                 );
               })}
-            </div>
-          </motion.div>
+            </ul>
+          </Reveal>
 
-          {/* Contact Form */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="bg-gradient-to-br from-cyan-400/5 to-purple-500/5 border border-cyan-400/20 rounded-xl p-8 backdrop-blur-sm"
-          >
-            <h3 className="text-xl font-semibold mb-6 text-foreground">Send me a message</h3>
-            <ContactForm />
-          </motion.div>
+          <Reveal delay={0.1}>
+            <div className="rounded-2xl border border-border bg-surface p-6 shadow-sm md:p-8">
+              <h3 className="mb-6 font-display text-xl font-semibold text-foreground">Send me a message</h3>
+              <ContactForm />
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

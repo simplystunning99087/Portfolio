@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { useInView } from 'react-intersection-observer';
-import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useState } from "react";
+import { useReducedMotion } from "framer-motion";
+import { useInView } from "react-intersection-observer";
 
 interface StatItem {
   label: string;
@@ -11,63 +11,63 @@ interface StatItem {
 }
 
 const stats: StatItem[] = [
-  { label: 'Projects Completed', value: 10, suffix: '+' },
-  { label: 'Hackathons & Competitions', value: 5, suffix: '+' },
-  { label: 'Technologies Mastered', value: 20, suffix: '+' },
+  { label: "Projects Completed", value: 3 },
+  { label: "Hackathons & Competitions", value: 5, suffix: "+" },
+  { label: "Technologies Used", value: 20, suffix: "+" },
 ];
 
-function AnimatedCounter({ value, suffix = '' }: { value: number; suffix?: string }) {
+const COUNT_STEPS = 30;
+const COUNT_STEP_MS = 30;
+
+function AnimatedCounter({ value, suffix = "" }: { value: number; suffix?: string }) {
   const [displayValue, setDisplayValue] = useState(0);
+  const prefersReducedMotion = useReducedMotion();
   const { ref, inView } = useInView({ threshold: 0.5, triggerOnce: true });
 
   useEffect(() => {
-    if (!inView) return;
+    if (!inView || prefersReducedMotion) return;
 
-    let currentValue = 0;
-    const increment = value / 30;
+    let step = 0;
     const timer = setInterval(() => {
-      currentValue += increment;
-      if (currentValue >= value) {
+      step += 1;
+      if (step >= COUNT_STEPS) {
         setDisplayValue(value);
         clearInterval(timer);
       } else {
-        setDisplayValue(Math.floor(currentValue));
+        setDisplayValue(Math.round((value * step) / COUNT_STEPS));
       }
-    }, 30);
+    }, COUNT_STEP_MS);
 
     return () => clearInterval(timer);
-  }, [inView, value]);
+  }, [inView, value, prefersReducedMotion]);
+
+  const shownValue = prefersReducedMotion ? value : displayValue;
 
   return (
-    <div ref={ref} className="text-5xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">
-      {displayValue}
-      {suffix}
-    </div>
+    <p ref={ref} className="font-display text-4xl font-bold tabular-nums text-foreground md:text-5xl">
+      <span aria-hidden="true">
+        {shownValue}
+        {suffix}
+      </span>
+      <span className="sr-only">
+        {value}
+        {suffix}
+      </span>
+    </p>
   );
 }
 
 export default function StatsCounter() {
   return (
-    <section className="py-16 px-4 md:px-8 bg-background relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 via-transparent to-purple-500/5 pointer-events-none" />
-      
-      <div className="relative max-w-5xl mx-auto">
-        <div className="grid md:grid-cols-3 gap-8 md:gap-12">
-          {stats.map((stat, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: idx * 0.1 }}
-              viewport={{ once: true }}
-              className="text-center space-y-4 p-6 rounded-xl border border-cyan-400/20 bg-gradient-to-br from-cyan-400/5 to-purple-500/5 backdrop-blur-sm hover:border-cyan-400/40 hover:bg-cyan-400/10 transition-all duration-300"
-            >
-              <AnimatedCounter value={stat.value} suffix={stat.suffix} />
-              <p className="text-secondary text-lg font-medium">{stat.label}</p>
-            </motion.div>
-          ))}
-        </div>
-      </div>
+    <section aria-label="Highlights" className="border-y border-border bg-surface">
+      <ul className="mx-auto grid max-w-6xl divide-y divide-border md:grid-cols-3 md:divide-x md:divide-y-0">
+        {stats.map((stat) => (
+          <li key={stat.label} className="flex flex-col gap-1 px-4 py-8 md:px-8">
+            <AnimatedCounter value={stat.value} suffix={stat.suffix} />
+            <span className="text-sm font-medium text-muted-foreground">{stat.label}</span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

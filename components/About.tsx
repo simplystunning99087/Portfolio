@@ -1,134 +1,81 @@
-'use client';
+import Reveal from "@/components/Reveal";
+import SectionHeading from "@/components/SectionHeading";
 
-import { motion } from 'framer-motion';
+const focusAreas = [
+  {
+    title: "End-to-end AI Systems",
+    description: "Data capture to model deployment on edge hardware",
+  },
+  {
+    title: "Computer Vision",
+    description: "Real-time detection, classification & embedded ML",
+  },
+  {
+    title: "LLM & RAG Systems",
+    description: "Intelligent information retrieval and autonomous agents",
+  },
+  {
+    title: "Full-Stack Development",
+    description: "Responsive, production-ready applications",
+  },
+];
+
+const profileDetails = [
+  { label: "Education", value: "VIT Chennai", detail: "B.Tech CSE (Core), 2025 – 2029", meta: "CGPA: 8.93/10" },
+  { label: "Recognition", value: "2nd Place", detail: "PYTHONIX: Clash of Coders" },
+  { label: "Availability", value: "Chennai & Remote", detail: "On-site and remote internships" },
+  { label: "Location", value: "Hosur, Tamil Nadu" },
+];
 
 export default function About() {
   return (
-    <section className="py-20 px-4 md:px-8 bg-background relative">
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-cyan-500/5 pointer-events-none" />
-      
-      <div className="relative max-w-5xl mx-auto">
-        <div className="mb-12 space-y-4">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/30 w-fit mb-6">
-            <span className="text-xs font-medium text-blue-300">ABOUT</span>
-          </div>
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground">
-            About Me
-          </h2>
-        </div>
+    <section id="about" aria-labelledby="about-heading" className="px-4 py-20 md:px-8 md:py-28">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeading id="about-heading" eyebrow="About" title="About Me" />
 
-        <motion.div
-          className="grid md:grid-cols-3 gap-8 lg:gap-12"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-        >
-          {/* Main content */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            viewport={{ once: true }}
-            className="md:col-span-2 space-y-6">
-            <div className="space-y-4 text-secondary leading-relaxed">
-              <p className="text-lg">
-                I&apos;m a second-year <strong className="text-foreground">B.Tech student in Cyber Physical Systems</strong> at VIT Chennai (CGPA: 8.93/10). My passion lies in building intelligent systems that bridge the gap between software and hardware, with a strong focus on machine learning, computer vision, and autonomous AI agents.
+        <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-16">
+          <Reveal className="space-y-10">
+            <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
+              <p>
+                I&apos;m a second-year <strong className="font-semibold text-foreground">B.Tech student in Computer Science &amp; Engineering</strong> at VIT Chennai (CGPA: 8.93/10). I&apos;m building across AI/ML, cybersecurity, and web and mobile development, with a focus on intelligent systems that bridge software and hardware.
               </p>
-
-              <p className="text-lg">
-                My journey spans across AI/ML pipelines, full-stack web development, embedded systems, and DevOps. I&apos;m particularly excited about building solutions that solve real-world problems.
+              <p>
+                I want to apply hands-on skills in Python, OpenCV, LLM pipelines, and embedded ML in a real-world product environment. I have shipped end-to-end AI systems from data capture to hardware deployment, along with autonomous AI agents, in timed sprints.
               </p>
             </div>
 
-            {/* Focus areas */}
-            <div className="space-y-3 pt-4">
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-cyan-400">Areas of Focus</h3>
-              <div className="grid gap-3">
-                <div className="group flex gap-3 p-4 rounded-lg bg-muted/40 border border-secondary/20 hover:border-cyan-400/50 hover:bg-muted/60 transition-all duration-300">
-                  <span className="text-blue-400 flex-shrink-0 mt-0.5">▪</span>
-                  <div>
-                    <p className="font-semibold text-foreground">End-to-end AI Systems</p>
-                    <p className="text-secondary text-sm">Data collection to model deployment on edge devices</p>
-                  </div>
-                </div>
-                <div className="group flex gap-3 p-4 rounded-lg bg-muted/40 border border-secondary/20 hover:border-cyan-400/50 hover:bg-muted/60 transition-all duration-300">
-                  <span className="text-cyan-400 flex-shrink-0 mt-0.5">▪</span>
-                  <div>
-                    <p className="font-semibold text-foreground">Computer Vision</p>
-                    <p className="text-secondary text-sm">Real-time detection, classification & embedded ML</p>
-                  </div>
-                </div>
-                <div className="group flex gap-3 p-4 rounded-lg bg-muted/40 border border-secondary/20 hover:border-cyan-400/50 hover:bg-muted/60 transition-all duration-300">
-                  <span className="text-blue-400 flex-shrink-0 mt-0.5">▪</span>
-                  <div>
-                    <p className="font-semibold text-foreground">LLM & RAG Systems</p>
-                    <p className="text-secondary text-sm">Intelligent information retrieval and agents</p>
-                  </div>
-                </div>
-                <div className="group flex gap-3 p-4 rounded-lg bg-muted/40 border border-secondary/20 hover:border-cyan-400/50 hover:bg-muted/60 transition-all duration-300">
-                  <span className="text-cyan-400 flex-shrink-0 mt-0.5">▪</span>
-                  <div>
-                    <p className="font-semibold text-foreground">Full-Stack Development</p>
-                    <p className="text-secondary text-sm">Responsive, production-ready applications</p>
-                  </div>
-                </div>
-              </div>
+            <div className="space-y-4">
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Areas of Focus</h3>
+              <ul className="grid gap-4 sm:grid-cols-2">
+                {focusAreas.map((area) => (
+                  <li key={area.title} className="rounded-xl border border-border bg-surface p-5">
+                    <p className="font-semibold text-foreground">{area.title}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{area.description}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            <p className="text-secondary pt-4">
-              I believe in rapid prototyping and shipping products quickly. I&apos;ve delivered enterprise-grade AI systems in sprint timeframes and participated in multiple hackathons. Currently seeking internship opportunities to apply these skills in real-world environments.
+            <p className="leading-relaxed text-muted-foreground">
+              I believe in rapid prototyping and shipping products quickly. I placed 2nd at PYTHONIX: Clash of Coders and regularly compete in hackathons. I&apos;m currently seeking internship opportunities to apply these skills in real-world environments.
             </p>
-          </motion.div>
+          </Reveal>
 
-          {/* Sidebar - Stats/Highlights */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            viewport={{ once: true }}
-            className="space-y-6">
-            {/* Info Card */}
-            <div className="bg-gradient-to-br from-muted/80 to-muted/40 border border-secondary/20 rounded-xl p-6 space-y-6">
-              <div className="space-y-2">
-                <p className="text-xs font-semibold uppercase tracking-wider text-cyan-400">Education</p>
-                <p className="text-foreground font-semibold">VIT Chennai</p>
-                <p className="text-secondary text-sm">B.Tech Cyber Physical Systems</p>
-                <p className="text-secondary text-sm font-medium">CGPA: 8.93/10</p>
-              </div>
-              
-              <div className="border-t border-secondary/20 pt-6 space-y-2">
-                <p className="text-xs font-semibold uppercase tracking-wider text-blue-400">Recognition</p>
-                <p className="text-foreground font-semibold">2nd Place</p>
-                <p className="text-secondary text-sm">PYTHONIX 24-hour Hackathon</p>
-              </div>
-
-              <div className="border-t border-secondary/20 pt-6 space-y-2">
-                <p className="text-xs font-semibold uppercase tracking-wider text-cyan-400">Location</p>
-                <p className="text-foreground">Hosur, Tamil Nadu</p>
-              </div>
-            </div>
-
-            {/* Quick Stats */}
-            <div className="space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-wider text-secondary mb-3">Key Stats</p>
-              <div className="space-y-2 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-secondary">Projects Completed</span>
-                  <span className="text-foreground font-semibold">10+</span>
+          <Reveal delay={0.15}>
+            <dl className="divide-y divide-border rounded-xl border border-border bg-surface p-6 shadow-sm">
+              {profileDetails.map((item) => (
+                <div key={item.label} className="space-y-1 py-5 first:pt-0 last:pb-0">
+                  <dt className="text-sm font-semibold uppercase tracking-wider text-primary">{item.label}</dt>
+                  <dd className="space-y-1">
+                    <p className="font-display text-lg font-semibold text-foreground">{item.value}</p>
+                    {item.detail && <p className="text-sm text-muted-foreground">{item.detail}</p>}
+                    {item.meta && <p className="text-sm font-medium text-muted-foreground">{item.meta}</p>}
+                  </dd>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-secondary">Hackathons</span>
-                  <span className="text-foreground font-semibold">5+</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-secondary">Tech Stack</span>
-                  <span className="text-foreground font-semibold">20+</span>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </motion.div>
+              ))}
+            </dl>
+          </Reveal>
+        </div>
       </div>
     </section>
   );
