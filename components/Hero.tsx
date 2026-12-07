@@ -1,173 +1,116 @@
-'use client';
+import { ArrowRight, Github, GraduationCap, Linkedin, Mail, MapPin, Trophy } from "lucide-react";
+import Reveal from "@/components/Reveal";
 
-import Link from "next/link";
-import { Github, Linkedin, Mail, ArrowRight, Sparkles } from "lucide-react";
-import { motion } from "framer-motion";
-import { useInView } from "react-intersection-observer";
+const expertise = [
+  "Machine Learning & AI",
+  "Computer Vision",
+  "Full-Stack Development",
+  "Embedded Systems",
+];
+
+const socialLinks = [
+  { href: "https://github.com/simplystunning99087", label: "GitHub", icon: Github, external: true },
+  { href: "https://linkedin.com/in/manivel-mughilan-6bb65036a", label: "LinkedIn", icon: Linkedin, external: true },
+  { href: "mailto:manimeets09@gmail.com", label: "Email", icon: Mail, external: false },
+];
 
 export default function Hero() {
-  const { ref } = useInView({ threshold: 0.3 });
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.2,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6 },
-    },
-  };
-
   return (
-    <section ref={ref} className="relative min-h-screen flex items-center justify-center px-4 md:px-8 py-20 overflow-hidden">
-      {/* Animated background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/10 via-purple-500/5 to-cyan-500/10 pointer-events-none" />
-      
-      {/* Animated grid pattern background */}
-      <div className="absolute inset-0 opacity-20 pointer-events-none">
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(0,242,254,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(0,242,254,0.1)_1px,transparent_1px)] bg-[size:50px_50px]" />
-      </div>
-      
-      <div className="relative max-w-5xl mx-auto w-full">
-        <motion.div
-          className="grid md:grid-cols-2 gap-12 items-center"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
+    <section
+      id="top"
+      aria-labelledby="hero-title"
+      className="mx-auto grid max-w-6xl gap-12 px-4 pb-20 pt-16 md:px-8 md:pb-24 md:pt-24 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:items-center"
+    >
+      <Reveal className="space-y-8">
+        <p className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-sm font-medium text-foreground shadow-sm">
+          <span aria-hidden="true" className="size-2 rounded-full bg-primary" />
+          Available for Internships
+        </p>
+
+        <div className="space-y-4">
+          <h1
+            id="hero-title"
+            className="font-display text-5xl font-bold leading-tight tracking-tight text-foreground text-balance md:text-6xl"
+          >
+            Manivel Mughilan
+          </h1>
+          <p className="text-xl font-medium text-primary md:text-2xl">AI/ML Engineer & Full-Stack Developer</p>
+        </div>
+
+        <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
+          Building intelligent systems that bridge software and hardware. Specializing in end-to-end AI pipelines, computer vision, and production-ready solutions.
+        </p>
+
+        <ul className="flex flex-col gap-2 text-sm text-muted-foreground sm:flex-row sm:flex-wrap sm:gap-x-6">
+          <li className="flex items-center gap-2">
+            <MapPin size={16} aria-hidden="true" className="shrink-0 text-primary" />
+            Hosur, Tamil Nadu
+          </li>
+          <li className="flex items-center gap-2">
+            <GraduationCap size={16} aria-hidden="true" className="shrink-0 text-primary" />
+            VIT Chennai &bull; B.Tech (CGPA: 8.93)
+          </li>
+        </ul>
+
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <a
+            href="#projects"
+            className="group inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
+          >
+            View My Work
+            <ArrowRight size={18} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
+          </a>
+          <a
+            href="#contact"
+            className="inline-flex items-center justify-center rounded-lg border border-border bg-surface px-6 py-3 font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
+          >
+            Get in Touch
+          </a>
+        </div>
+
+        <ul className="flex gap-3 border-t border-border pt-8">
+          {socialLinks.map(({ href, label, icon: Icon, external }) => (
+            <li key={label}>
+              <a
+                href={href}
+                target={external ? "_blank" : undefined}
+                rel={external ? "noopener noreferrer" : undefined}
+                aria-label={label}
+                className="inline-flex size-10 items-center justify-center rounded-lg border border-border bg-surface text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+              >
+                <Icon size={18} aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Reveal>
+
+      <Reveal delay={0.15}>
+        <aside
+          aria-label="Expertise and highlights"
+          className="space-y-8 rounded-2xl border border-border bg-surface p-8 shadow-sm"
         >
-          {/* Left Column - Content */}
-          <motion.div className="space-y-8" variants={containerVariants}>
-            {/* Badge */}
-            <motion.div variants={itemVariants} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/20 border border-cyan-400/50 backdrop-blur-sm w-fit hover:bg-cyan-500/30 hover:border-cyan-300/70 transition-all duration-300">
-              <Sparkles size={16} className="text-cyan-300 neon-text" />
-              <span className="text-sm font-medium text-cyan-200">Available for Internships</span>
-            </motion.div>
+          <div className="space-y-2">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Expertise</h2>
+            <ul className="divide-y divide-border">
+              {expertise.map((item) => (
+                <li key={item} className="flex items-center gap-3 py-3 font-medium text-foreground">
+                  <span aria-hidden="true" className="size-1.5 rounded-full bg-primary" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
 
-            {/* Name & Title */}
-            <motion.div variants={itemVariants} className="space-y-4">
-              <h1 className="text-5xl md:text-6xl font-bold text-balance leading-tight">
-                Manivel <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-400 to-cyan-400 animate-pulse">Mughilan</span>
-              </h1>
-              <p className="text-xl md:text-2xl text-secondary font-light">
-                AI/ML Engineer & Full-Stack Developer
-              </p>
-            </motion.div>
-
-            {/* Bio */}
-            <motion.p variants={itemVariants} className="text-lg text-secondary leading-relaxed max-w-md">
-              Building intelligent systems that bridge software and hardware. Specializing in end-to-end AI pipelines, computer vision, and production-ready solutions.
-            </motion.p>
-
-            {/* Location & Status */}
-            <motion.div variants={itemVariants} className="flex flex-col gap-3 text-secondary text-sm">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-cyan-400" />
-                Hosur, Tamil Nadu
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-blue-400" />
-                VIT Chennai &bull; B.Tech (CGPA: 8.93)
-              </div>
-            </motion.div>
-
-            {/* CTA Buttons */}
-            <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 pt-4">
-              <a
-                href="#projects"
-                className="group px-6 py-3 bg-gradient-to-r from-cyan-400 to-purple-500 text-background font-semibold rounded-lg hover:shadow-lg hover:shadow-cyan-400/50 transition-all duration-300 flex items-center justify-center gap-2 backdrop-blur-sm"
-              >
-                View My Work
-                <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-              </a>
-              <a
-                href="#contact"
-                className="group px-6 py-3 border border-cyan-400/50 text-cyan-300 font-semibold rounded-lg hover:bg-cyan-400/10 hover:border-cyan-300/80 hover:shadow-lg hover:shadow-cyan-400/30 transition-all duration-300 backdrop-blur-sm"
-              >
-                Get in Touch
-              </a>
-            </motion.div>
-
-            {/* Social Links */}
-            <motion.div variants={itemVariants} className="flex gap-4 pt-8 border-t border-secondary/20">
-              <a
-                href="https://github.com/simplystunning99087"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-lg bg-muted/50 text-secondary hover:text-cyan-400 hover:bg-muted transition-all duration-300"
-                title="GitHub"
-                aria-label="GitHub"
-              >
-                <Github size={20} />
-              </a>
-              <a
-                href="https://linkedin.com/in/manivel-mughilan-6bb65036a"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-lg bg-muted/50 text-secondary hover:text-blue-400 hover:bg-muted transition-all duration-300"
-                title="LinkedIn"
-                aria-label="LinkedIn"
-              >
-                <Linkedin size={20} />
-              </a>
-              <a
-                href="mailto:manimeets09@gmail.com"
-                className="p-2 rounded-lg bg-muted/50 text-secondary hover:text-cyan-400 hover:bg-muted transition-all duration-300"
-                title="Email"
-                aria-label="Email"
-              >
-                <Mail size={20} />
-              </a>
-            </motion.div>
-          </motion.div>
-
-          {/* Right Column - Stats Card */}
-          <motion.div
-            variants={itemVariants}
-            className="relative float">
-            <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/20 to-purple-500/20 rounded-2xl blur-2xl" />
-            <div className="relative bg-gradient-to-br from-cyan-400/10 to-purple-500/10 border border-cyan-400/30 rounded-2xl p-8 space-y-6 backdrop-blur-xl hover:border-cyan-300/50 transition-all duration-300">
-              <div className="space-y-4">
-                <h3 className="text-sm font-semibold text-cyan-300 uppercase tracking-wider">Expertise</h3>
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2">
-                    <span className="text-cyan-400">▪</span>
-                    <span className="text-foreground">Machine Learning & AI</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-purple-400">▪</span>
-                    <span className="text-foreground">Computer Vision</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-cyan-400">▪</span>
-                    <span className="text-foreground">Full-Stack Development</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-purple-400">▪</span>
-                    <span className="text-foreground">Embedded Systems</span>
-                  </div>
-                </div>
-              </div>
-              
-              <div className="border-t border-cyan-400/20 pt-6 space-y-3">
-                <div className="space-y-1">
-                  <p className="text-xs text-cyan-300 uppercase">Featured Achievement</p>
-                  <p className="text-sm text-foreground">2nd Place in PYTHONIX Hackathon</p>
-                </div>
-              </div>
+          <div className="flex gap-4 rounded-xl bg-primary-soft p-5">
+            <Trophy size={22} aria-hidden="true" className="mt-0.5 shrink-0 text-primary" />
+            <div className="space-y-1">
+              <p className="text-sm font-semibold uppercase tracking-wider text-primary">Featured Achievement</p>
+              <p className="font-medium text-foreground">2nd Place in PYTHONIX Hackathon</p>
             </div>
-          </motion.div>
-        </motion.div>
-      </div>
+          </div>
+        </aside>
+      </Reveal>
     </section>
   );
 }

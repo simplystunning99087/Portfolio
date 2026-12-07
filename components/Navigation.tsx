@@ -1,87 +1,95 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { Menu, X } from "lucide-react";
+
+const navLinks = [
+  { href: "#about", label: "About" },
+  { href: "#projects", label: "Projects" },
+  { href: "#skills", label: "Skills" },
+  { href: "#experience", label: "Experience" },
+  { href: "#contact", label: "Contact" },
+];
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
-
-  const links = [
-    { href: "#", label: "Home" },
-    { href: "#projects", label: "Projects" },
-    { href: "#contact", label: "Contact" },
-  ];
+  const closeMenu = () => setIsOpen(false);
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-cyan-400/30 bg-background/60 backdrop-blur-xl">
-      <div className="max-w-6xl mx-auto px-4 md:px-8">
-        <div className="flex justify-between items-center h-16">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-cyan-400 to-purple-500 flex items-center justify-center font-bold text-background group-hover:shadow-lg group-hover:shadow-cyan-400/50 transition-all duration-300">
-              M
-            </div>
-            <span className="font-bold text-foreground hidden sm:inline">Manivel</span>
-          </Link>
+    <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
+      <nav aria-label="Primary" className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:px-8">
+        <a href="#top" className="flex items-center gap-3 rounded-lg" onClick={closeMenu}>
+          <span
+            aria-hidden="true"
+            className="flex size-9 items-center justify-center rounded-lg bg-primary font-display text-lg font-bold text-primary-foreground"
+          >
+            M
+          </span>
+          <span className="hidden font-display text-base font-semibold text-foreground sm:inline">
+            Manivel Mughilan
+          </span>
+        </a>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex gap-1">
-            {links.map((link) => (
+        <ul className="hidden items-center gap-1 md:flex">
+          {navLinks.map((link) => (
+            <li key={link.href}>
               <a
-                key={link.href}
                 href={link.href}
-                className="px-4 py-2 text-secondary hover:text-cyan-300 transition-colors text-sm font-medium relative group"
+                className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
               >
                 {link.label}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-cyan-400 to-purple-500 group-hover:w-full transition-all duration-300" />
               </a>
-            ))}
-          </div>
+            </li>
+          ))}
+        </ul>
 
-          {/* CTA Button */}
-          <div className="hidden md:flex gap-3">
-            <a
-              href="#contact"
-              className="px-4 py-2 rounded-lg bg-cyan-400/20 text-cyan-300 hover:bg-cyan-400/30 border border-cyan-400/50 text-sm font-medium transition-all duration-300 hover:shadow-lg hover:shadow-cyan-400/30 backdrop-blur-sm"
-            >
-              Let&apos;s Talk
-            </a>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 text-secondary hover:text-cyan-300 transition-colors"
-            aria-label="Toggle menu"
+        <div className="hidden md:block">
+          <a
+            href="#contact"
+            className="inline-flex items-center rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
           >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+            Let&apos;s Talk
+          </a>
         </div>
 
-        {/* Mobile Navigation */}
-        {isOpen && (
-          <div className="md:hidden border-t border-cyan-400/30 py-4 space-y-2 bg-gradient-to-br from-cyan-400/10 to-purple-500/5 backdrop-blur-sm">
-            {links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="block px-4 py-2 text-secondary hover:text-cyan-300 hover:bg-cyan-400/10 rounded-lg transition-all duration-300 text-sm font-medium"
-                onClick={() => setIsOpen(false)}
-              >
-                {link.label}
-              </a>
+        <button
+          type="button"
+          onClick={() => setIsOpen((open) => !open)}
+          aria-expanded={isOpen}
+          aria-controls="mobile-menu"
+          aria-label={isOpen ? "Close menu" : "Open menu"}
+          className="inline-flex size-10 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-primary-soft md:hidden"
+        >
+          {isOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+        </button>
+      </nav>
+
+      {isOpen && (
+        <div id="mobile-menu" className="border-t border-border bg-surface md:hidden">
+          <ul className="mx-auto max-w-6xl space-y-1 px-4 py-4">
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  onClick={closeMenu}
+                  className="block rounded-lg px-3 py-3 text-base font-medium text-foreground transition-colors hover:bg-primary-soft"
+                >
+                  {link.label}
+                </a>
+              </li>
             ))}
+          </ul>
+          <div className="mx-auto max-w-6xl px-4 pb-4">
             <a
               href="#contact"
-              className="block px-4 py-2 mx-0 text-cyan-300 hover:bg-cyan-400/20 rounded-lg border border-cyan-400/50 transition-all duration-300 text-sm font-medium"
-              onClick={() => setIsOpen(false)}
+              onClick={closeMenu}
+              className="flex justify-center rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
             >
               Let&apos;s Talk
             </a>
           </div>
-        )}
-      </div>
-    </nav>
+        </div>
+      )}
+    </header>
   );
 }
