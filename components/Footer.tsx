@@ -10,6 +10,8 @@ const communityLinks = [
   { href: "https://github.com/simplystunning99087", label: "GitHub" },
   { href: "https://linkedin.com/in/manivel-mughilan-6bb65036a", label: "LinkedIn" },
   { href: "https://leetcode.com/u/ManCreateCodeDevelop/", label: "LeetCode" },
+  { href: "https://codechef.com/users/simplystun", label: "CodeChef" },
+  { href: "https://hackerrank.com/manivelmughilan", label: "HackerRank" },
 ];
 
 const connectIcons = [
@@ -39,7 +41,7 @@ export default function Footer() {
               <span className="font-display font-semibold text-foreground">Manivel</span>
             </div>
             <div className="space-y-1">
-              <p className="text-sm text-muted-foreground">AI/ML Engineer & Full-Stack Developer</p>
+              <p className="text-sm text-muted-foreground">AI/ML Engineer · Full Stack Developer</p>
               <p className="text-sm text-muted-foreground">Building intelligent systems.</p>
             </div>
           </div>

@@ -4,7 +4,7 @@ import SectionHeading from "@/components/SectionHeading";
 const focusAreas = [
   {
     title: "End-to-end AI Systems",
-    description: "Data collection to model deployment on edge devices",
+    description: "Data capture to model deployment on edge hardware",
   },
   {
     title: "Computer Vision",
@@ -12,7 +12,7 @@ const focusAreas = [
   },
   {
     title: "LLM & RAG Systems",
-    description: "Intelligent information retrieval and agents",
+    description: "Intelligent information retrieval and autonomous agents",
   },
   {
     title: "Full-Stack Development",
@@ -21,8 +21,9 @@ const focusAreas = [
 ];
 
 const profileDetails = [
-  { label: "Education", value: "VIT Chennai", detail: "B.Tech Cyber Physical Systems", meta: "CGPA: 8.93/10" },
-  { label: "Recognition", value: "2nd Place", detail: "PYTHONIX 24-hour Hackathon" },
+  { label: "Education", value: "VIT Chennai", detail: "B.Tech CSE (Core), 2025 – 2029", meta: "CGPA: 8.93/10" },
+  { label: "Recognition", value: "2nd Place", detail: "PYTHONIX: Clash of Coders" },
+  { label: "Availability", value: "Chennai & Remote", detail: "On-site and remote internships" },
   { label: "Location", value: "Hosur, Tamil Nadu" },
 ];
 
@@ -36,10 +37,10 @@ export default function About() {
           <Reveal className="space-y-10">
             <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
               <p>
-                I&apos;m a second-year <strong className="font-semibold text-foreground">B.Tech student in Cyber Physical Systems</strong> at VIT Chennai (CGPA: 8.93/10). My passion lies in building intelligent systems that bridge the gap between software and hardware, with a strong focus on machine learning, computer vision, and autonomous AI agents.
+                I&apos;m a second-year <strong className="font-semibold text-foreground">B.Tech student in Computer Science &amp; Engineering</strong> at VIT Chennai (CGPA: 8.93/10). I&apos;m building across AI/ML, cybersecurity, and web and mobile development, with a focus on intelligent systems that bridge software and hardware.
               </p>
               <p>
-                My journey spans across AI/ML pipelines, full-stack web development, embedded systems, and DevOps. I&apos;m particularly excited about building solutions that solve real-world problems.
+                I want to apply hands-on skills in Python, OpenCV, LLM pipelines, and embedded ML in a real-world product environment. I have shipped end-to-end AI systems from data capture to hardware deployment, along with autonomous AI agents, in timed sprints.
               </p>
             </div>
 
@@ -56,7 +57,7 @@ export default function About() {
             </div>
 
             <p className="leading-relaxed text-muted-foreground">
-              I believe in rapid prototyping and shipping products quickly. I&apos;ve delivered enterprise-grade AI systems in sprint timeframes and participated in multiple hackathons. Currently seeking internship opportunities to apply these skills in real-world environments.
+              I believe in rapid prototyping and shipping products quickly. I placed 2nd at PYTHONIX: Clash of Coders and regularly compete in hackathons. I&apos;m currently seeking internship opportunities to apply these skills in real-world environments.
             </p>
           </Reveal>
 

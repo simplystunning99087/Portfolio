@@ -4,15 +4,13 @@ import SectionHeading from "@/components/SectionHeading";
 
 const education = [
   {
-    degree: "B.Tech - Computer Science & Engineering",
-    specialization: "Cyber Physical Systems Specialization",
-    period: "Jul 2025 – 2029",
+    degree: "B.Tech — Computer Science & Engineering (Core)",
+    period: "Jul 2025 – 2029 (Expected)",
     school: "Vellore Institute of Technology, Chennai",
     grade: "CGPA: 8.93 / 10",
   },
   {
     degree: "12th Standard",
-    specialization: null,
     period: "Apr 2023 – Apr 2025",
     school: "Sishya School, Hosur",
     grade: "Grade: A+",
@@ -24,37 +22,48 @@ const achievements: { icon: LucideIcon; title: string; event: string; details: s
     icon: Medal,
     title: "2nd Place",
     event: "PYTHONIX: Clash of Coders",
-    details: ["24-Hour Hackathon • Mar 7–8, 2026", "CADS & SENSE, VIT Chennai"],
+    details: ["24-hour hackathon • Mar 7–8, 2026", "Organised by CADS & SENSE, VIT Chennai"],
   },
   {
     icon: Target,
     title: "Reverse Coding X",
     event: "Shaastra, IIT Madras",
-    details: ["Algorithmic Competition • Jan 2026", "IIT Madras Flagship Festival"],
+    details: ["Algorithmic competition • Jan 2026", "IIT Madras flagship technical fest"],
   },
   {
     icon: Code,
     title: "CraftMySite",
     event: "TechnoVIT '25",
-    details: ["International Tech Fest • Oct 2025", "Sponsored by HCLTech"],
+    details: ["International tech fest • Oct 2025", "VIT Chennai • Sponsored by HCLTech"],
   },
   {
     icon: Wrench,
-    title: "SCOPE Club",
-    event: "Hackathon",
-    details: ["BIS-SCOPE Hackathon • Mar 2026"],
+    title: "SCOPE Club Hackathon",
+    event: "BIS-SCOPE Hackathon",
+    details: ["VIT Chennai • Mar 2026"],
   },
 ];
 
+const workshops = [
+  "Python & Git Workshop, BIONARY Club (Sep 2025)",
+  "Git Set Go Workshop, CodeChef Club (Jun 2026)",
+  "Flag It! Hack & Win, Microsoft Innovations Club (Jul 2026)",
+  "BlackBox Hackathon, CodeChef VIT-Chennai (Jul 2026)",
+  "Blueprint: Exploring Web3, DAO Community (Jul 2026)",
+  "LabVIEW Workshop, IEEE Solid State Circuits Society (Aug 2026)",
+];
+
 const certifications = [
-  "HackerRank Orchestrate (May 2026)",
-  "Machine Learning for Absolute Beginners - Udemy (Jun 2026)",
-  "Intro to Machine Learning - Kaggle (Sep 2025)",
-  "Pandas - Kaggle (Oct 2025)",
-  "AI for Beginners - HP LIFE (Dec 2025)",
-  "Data Labelling Job Simulation - Forage (Dec 2025)",
-  "Generative AI Architectures - Udemy (Jun 2026)",
-  "House of OpenSource - VIT (Sep 2025)",
+  "HackerRank Orchestrate · HackerRank (May 2026)",
+  "Machine Learning for Absolute Beginners · Udemy (Jun 2026)",
+  "Generative AI Architectures: LLM, Prompt, RAG, Vector DB · Udemy (Jun 2026)",
+  "Claude Code 101 · Anthropic (Jun 2026)",
+  "Intro to Machine Learning · Kaggle (Sep 2025)",
+  "Pandas · Kaggle (Oct 2025)",
+  "AI for Beginners · HP LIFE (Dec 2025)",
+  "Data Labelling Job Simulation · Forage (Dec 2025)",
+  "Goldman Sachs Risk Job Simulation · Forage (Jun 2026)",
+  "House of OpenSource · Open Source Programming Club VIT (Sep 2025)",
 ];
 
 export default function Education() {
@@ -72,9 +81,6 @@ export default function Education() {
                   <p className="text-sm font-medium text-muted-foreground">{entry.period}</p>
                   <div className="space-y-2">
                     <h4 className="font-display text-lg font-semibold text-foreground">{entry.degree}</h4>
-                    {entry.specialization && (
-                      <p className="text-sm font-medium text-primary">{entry.specialization}</p>
-                    )}
                     <p className="text-muted-foreground">{entry.school}</p>
                     <p className="font-semibold text-foreground">{entry.grade}</p>
                   </div>
@@ -100,6 +106,21 @@ export default function Education() {
                       </p>
                     ))}
                   </div>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+
+          <Reveal className="space-y-6">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Workshops & Hackathons</h3>
+            <ul className="grid gap-3 md:grid-cols-2">
+              {workshops.map((workshop) => (
+                <li
+                  key={workshop}
+                  className="flex items-center gap-3 rounded-lg border border-border bg-surface px-4 py-3"
+                >
+                  <Check size={18} aria-hidden="true" className="shrink-0 text-primary" />
+                  <span className="text-sm font-medium text-foreground">{workshop}</span>
                 </li>
               ))}
             </ul>

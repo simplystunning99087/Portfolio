@@ -34,7 +34,7 @@ export default function Hero() {
           >
             Manivel Mughilan
           </h1>
-          <p className="text-xl font-medium text-primary md:text-2xl">AI/ML Engineer & Full-Stack Developer</p>
+          <p className="text-xl font-medium text-primary md:text-2xl">AI/ML Engineer · Full Stack Developer · Edge AI &amp; RAG Systems</p>
         </div>
 
         <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
@@ -48,7 +48,7 @@ export default function Hero() {
           </li>
           <li className="flex items-center gap-2">
             <GraduationCap size={16} aria-hidden="true" className="shrink-0 text-primary" />
-            VIT Chennai &bull; B.Tech (CGPA: 8.93)
+            VIT Chennai &bull; B.Tech CSE (CGPA: 8.93/10)
           </li>
         </ul>
 

@@ -11,9 +11,9 @@ interface StatItem {
 }
 
 const stats: StatItem[] = [
-  { label: "Projects Completed", value: 10, suffix: "+" },
+  { label: "Projects Completed", value: 3 },
   { label: "Hackathons & Competitions", value: 5, suffix: "+" },
-  { label: "Technologies Mastered", value: 20, suffix: "+" },
+  { label: "Technologies Used", value: 20, suffix: "+" },
 ];
 
 const COUNT_STEPS = 30;

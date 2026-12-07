@@ -6,34 +6,41 @@ import ProjectCard, { type ProjectData } from "@/components/ProjectCard";
 const projects: ProjectData[] = [
   {
     title: "RAG Triage Agent",
-    date: "May 2026 • 7-hour Sprint",
+    date: "May 2026 • Built in 7-hour sprint",
     description:
-      "Enterprise-grade RAG triage agent that ingests policies and routes support tickets using advanced LLM capabilities.",
-    technologies: ["Python", "Chroma DB", "Groq API", "RAG", "LLaMA 70B", "JSON", "API Integration"],
+      "Enterprise-grade RAG triage agent that ingests policies for Visa, HackerRank, and Claude, then routes support tickets using Chroma DB vector search and Groq's 70B LLaMA model.",
+    technologies: ["Python", "Chroma DB", "Groq API (LLaMA 70B)", "RAG", "LLM", "JSON", "API Integration"],
     highlights: [
-      "Ingests policies for Visa, HackerRank, and Claude with vector search",
-      "Routes support tickets using Chroma DB vector search and Groq's LLaMA 70B model",
       "Implemented strict multi-domain fencing to prevent hallucinations",
-      "Deterministic JSON parsing and robust API rate-limit failsafe",
-      "Fully automated AI pipeline handling complex ticket routing logic",
+      "Deterministic JSON parsing and a robust API rate-limit failsafe",
+      "Fully automated AI pipeline for complex ticket routing, delivered in a 7-hour sprint",
+    ],
+  },
+  {
+    title: "MediClear: AI Clinical Health Literacy Dashboard",
+    date: "Mar 2026 – Present",
+    description:
+      "Streamlit web app that translates dense medical jargon from lab reports and discharge summaries into patient-friendly language.",
+    technologies: ["Python", "Streamlit", "Groq API", "LLaMA 3.1-8B", "REST API"],
+    highlights: [
+      "Audience-aware translation for General, Elderly, and Caregiver readers, with condition overviews, jargon dictionaries, action items, and doctor questions",
+      "Real-time API processing with downloadable TXT reports",
     ],
     links: {
-      github: "https://github.com/simplystunning99087",
+      github: "https://github.com/simplystunning99087/MediClear-Pythonix",
     },
-    badge: "7-Hour Sprint Winner",
+    badge: "2nd Place, PYTHONIX",
   },
   {
     title: "Helmet & Seatbelt Compliance Classifier",
-    date: "Academic Project",
+    date: "Academic Project • Code available on request",
     description:
-      "End-to-end edge AI pipeline for real-time helmet and seatbelt violation detection on embedded hardware.",
-    technologies: ["Python", "OpenCV", "Scikit-learn", "ESP32-CAM", "ESP32", "Embedded ML"],
+      "End-to-end edge AI pipeline that detects helmet and seatbelt violations from a live ESP32-CAM feed and responds on embedded hardware.",
+    technologies: ["Python", "OpenCV", "Scikit-learn", "ESP32-CAM", "ESP32", "Embedded Systems"],
     highlights: [
-      "Trained binary classification model detecting helmet/seatbelt violations from ESP32-CAM live video",
-      "Achieved ~90% accuracy on 500+ test frames with precision-recall evaluation on imbalanced data",
-      "Integrated ESP32 microcontroller to trigger audio-visual alerts on violations",
-      "Auto-capture of violation screenshots as evidence",
-      "Processing at ~30 FPS on edge device with complete data → inference → response pipeline",
+      "Binary classifier processing live video at ~30 FPS",
+      "~90% accuracy on 500+ test frames, evaluated with precision-recall on imbalanced real-world data",
+      "ESP32 triggers audio-visual alerts and auto-captures violation screenshots as evidence",
     ],
   },
 ];
@@ -50,7 +57,7 @@ export default function Projects() {
         />
 
         <Reveal className="mt-14">
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-6 xl:grid-cols-3">
             {projects.map((project) => (
               <ProjectCard key={project.title} {...project} />
             ))}

@@ -4,27 +4,23 @@ import SectionHeading from "@/components/SectionHeading";
 const skillCategories = [
   {
     category: "Languages",
-    skills: ["Python", "C", "C++", "SQL", "HTML", "JavaScript", "TypeScript"],
+    skills: ["Python", "C", "C++", "SQL", "HTML/CSS", "Java"],
   },
   {
     category: "ML & AI",
-    skills: ["Scikit-learn", "Pandas", "OpenCV", "NumPy", "Chroma DB", "LLaMA", "RAG Systems", "LLM Pipelines"],
-  },
-  {
-    category: "Web Development",
-    skills: ["React", "Next.js", "Tailwind CSS", "Node.js", "Streamlit"],
+    skills: ["Scikit-learn", "Pandas", "OpenCV", "NumPy", "ChromaDB", "LLaMA (Groq API)", "RAG Pipelines"],
   },
   {
     category: "Tools & Hardware",
-    skills: ["Git", "Linux", "ESP32", "ESP32-CAM", "MATLAB", "Jupyter"],
+    skills: ["Streamlit", "Git", "Linux", "Vercel", "REST APIs", "ESP32", "ESP32-CAM", "MATLAB"],
   },
   {
     category: "Domains",
-    skills: ["Machine Learning", "Computer Vision", "Embedded ML", "Cybersecurity", "DevOps", "Edge AI"],
+    skills: ["Machine Learning", "Computer Vision", "RAG / LLM Pipelines", "Cybersecurity (learning)", "DevOps (learning)"],
   },
   {
     category: "Soft Skills",
-    skills: ["Problem-solving", "Rapid Prototyping", "Teamwork", "Communication", "Hackathon Experience"],
+    skills: ["Problem-solving (hackathons)", "Teamwork", "Communication"],
   },
 ];
 
@@ -36,7 +32,7 @@ export default function Skills() {
           id="skills-heading"
           eyebrow="Skills"
           title="Skills & Expertise"
-          description="A comprehensive toolkit spanning AI, full-stack development, embedded systems, and modern DevOps practices."
+          description="A working toolkit spanning machine learning, computer vision, embedded hardware, and web deployment."
         />
 
         <Reveal className="mt-14">
